@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MRI Reconstruction & Screening</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+  <style></style>
+  </head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="hero-logo"></div>
+      <div>
+        <div class="hero-title">Accelerated 3D MRI Reconstruction & Neurological Screening</div>
+        <div class="hero-sub">Upload a single 2D MRI image (PNG/JPG). We'll expand it to a 3D volume, reconstruct, and classify.</div>
+      </div>
+    </div>
+    <div class="card">
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          {% for message in messages %}
+            <div class="flash">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      <form class="upload" id="upload-form" method="POST" enctype="multipart/form-data" action="/upload">
+        <input type="file" name="file" accept=".png,.jpg,.jpeg,.bmp" />
+        <br/><br/>
+        <button class="btn" type="submit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3V15" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M7 10L12 15L17 10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+          Upload & Run
+        </button>
+        <div class="note">Models may be untrained if checkpoints are not provided.</div>
+      </form>
+
+      <div class="card" style="margin-top:18px;">
+        <div class="hero-title" style="font-size:18px; margin-bottom:8px;">What you'll get</div>
+        <ul class="hero-sub">
+          <li>3D reconstruction from your 2D image (expanded volume)</li>
+          <li>Neurological disorder prediction for the patient with confidence</li>
+          <li>Clear slice-by-slice visuals with descriptions</li>
+        </ul>
+        <div class="note">This tool provides AI-based analysis of the uploaded image. It is not a substitute for professional medical advice.</div>
+      </div>
+    </div>
+
+    <div class="feature-grid" style="margin-top:18px;">
+      <div class="feature card-anim" style="animation-delay: 60ms;">
+        <h4>Fast Reconstruction</h4>
+        <p>3D U-Net builds a high-fidelity volume with enhanced contrast and clarity.</p>
+      </div>
+      <div class="feature card-anim" style="animation-delay: 140ms;">
+        <h4>Outcome Screening</h4>
+        <p>3D classifier provides disorder outcome and top-3 confidences.</p>
+      </div>
+      <div class="feature card-anim" style="animation-delay: 220ms;">
+        <h4>Visualization</h4>
+        <p>Slice grids and side-by-side comparisons increase interpretability.</p>
+      </div>
+    </div>
+
+    <div class="steps" style="margin-top:18px;">
+      <div class="step card-anim" style="animation-delay: 80ms;">
+        <div class="step-title">1. Upload</div>
+        <div class="hero-sub">Select a single MRI image (PNG/JPG).</div>
+      </div>
+      <div class="step card-anim" style="animation-delay: 160ms;">
+        <div class="step-title">2. Reconstruct</div>
+        <div class="hero-sub">We build a 3D volume and enhance visibility.</div>
+      </div>
+      <div class="step card-anim" style="animation-delay: 240ms;">
+        <div class="step-title">3. Outcome</div>
+        <div class="hero-sub">View patient outcome with guidance and resources.</div>
+      </div>
+    </div>
+
+    
+  </div>
+
+  <div class="overlay" id="overlay"><div class="spinner"></div></div>
+  <script src="{{ url_for('static', filename='ui.js') }}"></script>
+</body>
+</html>
+
+
